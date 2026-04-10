@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - AI Solutions Registry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .table { background-color: #fff; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'registry:home' %}"><i class="bi bi-cpu"></i> AI Solutions Registry</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'registry:home' %}"><i class="bi bi-grid-3x3-gap"></i> Matrix</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'registry:decision_agent' %}"><i class="bi bi-robot"></i> Decision Agent</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'registry:application_new' %}"><i class="bi bi-plus-lg"></i> New Application</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'registry:schema' %}"><i class="bi bi-diagram-3"></i> Schema</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'registry:reloader' %}"><i class="bi bi-arrow-repeat"></i> Reloader</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin/"><i class="bi bi-gear"></i> Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    <footer class="text-center text-muted py-4">
+        <small>AI Solutions Registry &bull; Enterprise AI Governance</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}
+    {% endblock extra_js %}
+</body>
+</html>

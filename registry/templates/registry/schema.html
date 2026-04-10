@@ -1,0 +1,147 @@
+{% extends "registry/base.html" %}
+
+{% block extra_css %}
+<style>
+    .schema-box, .prompt-box {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .schema-box pre {
+        background-color: #212529; /* Dark background */
+        color: #f8f9fa; /* Light text */
+        padding: 1rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+    .prompt-box textarea {
+        height: 400px;
+        font-family: monospace;
+        font-size: 0.9rem;
+    }
+    .copy-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-diagram-3 me-2"></i>{{ title }}</h1>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="schema-box">
+            <h4><i class="bi bi-braces me-2"></i>Data Model Schema</h4>
+            <p class="text-muted">This diagram shows the primary data models and their relationships, focusing on the fields required for data entry.</p>
+            <pre>
+[Vendor]
+  - name (unique)
+  - website
+  - description
+  |
+  +-- (1:M) -- [Application]
+               - name (unique with vendor)
+               - vendor (FK -> Vendor.name)
+               - description
+               - website
+               - version
+               - license_type (Choices)
+               - data_role (Choices)
+               |
+               +-- (1:M) -- [AICapability]
+                            - name (unique with app)
+                            - application (FK -> App.name)
+                            - description
+                            - availability_and_licensing
+                            - modality (Choices)
+                            - function_type (Choices)
+                            - underlying_model (FK -> AIModel.name, nullable)
+                            - hosting (Choices)
+                            - tags (M2M -> Tag.name, comma-separated)
+
+[AIModelProvider]
+  - name (unique)
+  - website
+  |
+  +-- (1:M) -- [AIModel]
+               - name
+               - provider (FK -> AIModelProvider.name)
+               - version
+               - is_proprietary (boolean)
+               - notes
+
+[Tag]
+  - name (unique)
+  - description
+  - color (e.g., 'primary', 'success')
+            </pre>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="prompt-box">
+            <h4><i class="bi bi-google me-2"></i>Spreadsheet Generation Prompt</h4>
+            <p class="text-muted">Copy the prompt below and paste it into an AI-powered spreadsheet tool (like Google Sheets with Gemini) to generate a data entry template.</p>
+            <div class="position-relative">
+                <textarea id="prompt-text" class="form-control" readonly>
+Create a Google Sheet to manage an AI Solutions Registry. The sheet should have the following tabs, columns, and data validation rules:
+
+**Tab 1: Vendors**
+Columns: `name` (text, required), `website` (URL), `description` (text).
+
+**Tab 2: AI Model Providers**
+Columns: `name` (text, required), `website` (URL).
+
+**Tab 3: AI Models**
+Columns: `name` (text, required), `provider` (dropdown from 'AI Model Providers'!A:A), `version` (text), `is_proprietary` (checkbox, default FALSE), `notes` (text).
+
+**Tab 4: Tags**
+Columns: `name` (text, required), `description` (text), `color` (dropdown with values: primary, secondary, success, danger, warning, info, light, dark).
+
+**Tab 5: Applications**
+Columns: `name` (text, required), `vendor` (dropdown from 'Vendors'!A:A), `description` (text), `website` (URL), `version` (text), `license_type` (dropdown with values: per_seat, enterprise, usage_based, free, freemium, other), `data_role` (dropdown with values: none, sor, ads, ag, sor_ads).
+
+**Tab 6: AI Capabilities**
+Columns: `application` (dropdown from 'Applications'!A:A), `name` (text, required), `description` (text), `availability_and_licensing` (text), `modality` (dropdown with values: text, image, audio, video, code, multimodal), `function_type` (dropdown with values: generation, summarization, classification, extraction, chatbot, search, translation, analysis, other), `underlying_model` (dropdown from 'AI Models'!A:A, optional), `hosting` (dropdown with values: saas, on_prem, hybrid, unknown), `tags` (text, for comma-separated values from 'Tags'!A:A).
+
+Please make the header row of each sheet bold and frozen.
+                </textarea>
+                <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyPrompt()" title="Copy to clipboard">
+                    <i class="bi bi-clipboard"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function copyPrompt() {
+    const textarea = document.getElementById('prompt-text');
+    textarea.select();
+    document.execCommand('copy');
+
+    // Visual feedback
+    const btn = document.querySelector('.copy-btn');
+    const originalIcon = btn.innerHTML;
+    btn.innerHTML = '<i class="bi bi-check-lg"></i> Copied!';
+    btn.classList.add('btn-success');
+    btn.classList.remove('btn-outline-secondary');
+
+    setTimeout(() => {
+        btn.innerHTML = originalIcon;
+        btn.classList.remove('btn-success');
+        btn.classList.add('btn-outline-secondary');
+    }, 2000);
+}
+</script>
+{% endblock %}

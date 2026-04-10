@@ -1,0 +1,48 @@
+# requirements.txt generated on 2025-04-26
+# Target: Latest Stable Versions compatible with Python >= 3.10
+
+# --- Core Framework & Server ---
+# Django 5.2 is the current LTS, an excellent choice for stability.
+django==5.2
+gunicorn==23.0.0 # Production-ready WSGI server
+
+# --- Database ---
+# Using psycopg 3, the modern and high-performance successor to psycopg2.
+psycopg[binary]==3.2.9
+
+# --- API Framework ---
+# Django Rest Framework for building APIs and django-cors-headers for handling
+# cross-origin requests from your frontend.
+djangorestframework==3.15.2
+django-cors-headers==4.4.0
+
+# --- Cloud Integration & Storage ---
+# django-storages for GCS integration and the required Google Cloud client.
+django-storages==1.14.2
+google-cloud-storage==2.17.0
+google-cloud-bigquery==3.35.1
+# NOTE: Version 0.10.0 has an API structure that is incompatible with the
+# search summarization feature in the example code. Upgrading to a more
+# recent version is recommended.
+google-cloud-discoveryengine>=0.13.0
+google-cloud-aiplatform
+
+# --- Forms ---
+# Latest stable versions of crispy-forms and its Bootstrap 5 template pack.
+django-crispy-forms==2.4
+crispy-bootstrap5==2025.6
+
+# --- Development & Environment ---
+python-dotenv==1.0.1 # For managing local .env files
+
+# XLSX support - (replaced xlrd with openpyxl)
+openpyxl==3.1.5
+
+# The latest version of pandas is recommended for compatibility with newer
+# Python versions like 3.13, which may not have pre-compiled wheels for
+# older pandas releases.
+pandas>=2.2.2
+tabulate==0.9.0
+
+markdown
+django-solo

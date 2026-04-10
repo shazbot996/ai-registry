@@ -1,0 +1,148 @@
+# This file is designed to be used with the build.sh script,
+# which provides the necessary substitution variables.
+steps:
+  # 1. Build the container image using the Dockerfile in the current directory.
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build'
+    args: ['build', '-t', '${_GCP_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/${_IMAGE_NAME}:latest', '.']
+
+  # 2. Push the container image to Google Artifact Registry.
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'push'
+    args: ['push', '${_GCP_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/${_IMAGE_NAME}:latest']
+    waitFor: ['build']
+  
+  # 3. Collect Static Files Locally
+  # This step runs `collectstatic` using the application image. Since DJANGO_ENV is not set,
+  # it will use the default file storage and collect files into the STATIC_ROOT
+  # directory ('/workspace/staticfiles' within the Cloud Build environment).
+  - name: '${_GCP_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/${_IMAGE_NAME}:latest'
+    id: 'collectstatic'
+    entrypoint: 'python'
+    args: ['manage.py', 'collectstatic', '--noinput']
+    # Django settings requires these env vars to be present to initialize.
+    # We provide dummy values for those not needed by collectstatic.
+    env:
+      - 'DB_NAME=${_DB_NAME}'
+      - 'GCP_PROJECT_ID=${PROJECT_ID}'
+      - 'BIGQUERY_DATASET_ID=${_BIGQUERY_DATASET_ID}'
+      - 'GOOGLE_MAPS_API_KEY=dummy-key' # Not used by collectstatic
+      - 'PROJECT_MEDIA_GCS_BUCKET=${_PROJECT_MEDIA_GCS_BUCKET}'
+      - 'PROJECT_MEDIA_GCS_ROOT_FOLDER=${_PROJECT_MEDIA_GCS_ROOT_FOLDER}'
+      - 'PROJECT_GCS_CONFIG_FOLDER=${_PROJECT_GCS_CONFIG_FOLDER}'
+      - 'PROJECT_GCS_CONFIG_FILENAME=${_PROJECT_GCS_CONFIG_FILENAME}'
+    # Secrets are required for Django to initialize, especially SECRET_KEY and DB credentials.
+    secretEnv: ['SECRET_KEY', 'DB_USER', 'DB_PASSWORD']
+    waitFor: ['push']
+
+  # 4. Upload Static Files to GCS
+  # This step uses the standard gcloud image to sync the collected files
+  # from the Cloud Build workspace to the GCS bucket. It first deletes the
+  # destination to avoid ambiguity errors with versioned GCS buckets.
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'upload-static'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        gcloud storage rm "gs://${_PROJECT_MEDIA_GCS_BUCKET}/static_assets/**" --quiet || echo "Remote directory empty or non-existent, continuing." && \
+        gcloud storage rsync --recursive staticfiles/ "gs://${_PROJECT_MEDIA_GCS_BUCKET}/static_assets/"
+    waitFor: ['collectstatic']
+
+  # 5a. Deploy (create or update) the 'migrate' job definition.
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'deploy-migrate-job'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'jobs'
+      - 'deploy'
+      - '${_SERVICE_NAME}-migrate' # A unique name for the migration job
+      - '--image=${_GCP_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/${_IMAGE_NAME}:latest'
+      - '--region=${_GCP_REGION}'
+      - '--service-account=${PROJECT_NUMBER}-compute@developer.gserviceaccount.com'
+      - '--cpu=4'
+      - '--memory=8Gi'
+      - '--vpc-connector=${_VPC_CONNECTOR}'
+      - '--vpc-egress=${_VPC_EGRESS}'
+      - '--set-secrets=SECRET_KEY=django-secret-key:latest,DB_USER=django-db-user:latest,DB_PASSWORD=django-db-password:latest,GOOGLE_MAPS_API_KEY=google-maps-api-key:latest'
+      - '--set-env-vars=^#^DJANGO_ENV=production#ALLOWED_HOSTS=${_ALLOWED_HOSTS}#DB_HOST=${_DB_HOST}#DB_NAME=${_DB_NAME}#PROJECT_MEDIA_GCS_BUCKET=${_PROJECT_MEDIA_GCS_BUCKET}#GCP_PROJECT_ID=${PROJECT_ID}#BIGQUERY_DATASET_ID=${_BIGQUERY_DATASET_ID}#PROJECT_GCS_CONFIG_FOLDER=${_PROJECT_GCS_CONFIG_FOLDER}#PROJECT_GCS_CONFIG_FILENAME=${_PROJECT_GCS_CONFIG_FILENAME}#PROJECT_MEDIA_GCS_ROOT_FOLDER=${_PROJECT_MEDIA_GCS_ROOT_FOLDER}#IAP_ADMIN_EMAILS=${_IAP_ADMIN_EMAILS}'
+      - '--command=python'
+      - '--args=manage.py,migrate,--noinput'
+    waitFor: ['upload-static'] # Run migrations only after static files are handled
+
+  # 5b. Execute the 'migrate' job and wait for it to complete.
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'migrate'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'jobs'
+      - 'execute'
+      - '${_SERVICE_NAME}-migrate'
+      - '--region=${_GCP_REGION}'
+      - '--wait'
+    waitFor: ['deploy-migrate-job']
+
+  # 6. Deploy the container image to Cloud Run.
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'deploy'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - '${_SERVICE_NAME}'
+      - '--image=${_GCP_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/${_IMAGE_NAME}:latest'
+      - '--region=${_GCP_REGION}'
+      - '--platform=managed'
+      - '--service-account=${PROJECT_NUMBER}-compute@developer.gserviceaccount.com'
+      - '--no-allow-unauthenticated'
+      - '--ingress=internal-and-cloud-load-balancing'
+      - '--session-affinity'
+      - '--timeout=900'
+      - '--min-instances=1'
+      - '--cpu-boost'
+      - '--memory=8Gi'
+      - '--cpu=4'
+      - '--vpc-connector=${_VPC_CONNECTOR}'
+      - '--vpc-egress=${_VPC_EGRESS}'
+      # Use '^#^' as the delimiter for environment variables
+      - '--set-env-vars=^#^DJANGO_ENV=production#DB_HOST=${_DB_HOST}#ALLOWED_HOSTS=${_ALLOWED_HOSTS}#DB_NAME=${_DB_NAME}#GCP_PROJECT_ID=${PROJECT_ID}#BIGQUERY_DATASET_ID=${_BIGQUERY_DATASET_ID}#PREFERRED_GEMINI_MODEL=${_PREFERRED_GEMINI_MODEL}#PROJECT_MEDIA_GCS_BUCKET=${_PROJECT_MEDIA_GCS_BUCKET}#PROJECT_MEDIA_GCS_ROOT_FOLDER=${_PROJECT_MEDIA_GCS_ROOT_FOLDER}#PROJECT_GCS_CONFIG_FOLDER=${_PROJECT_GCS_CONFIG_FOLDER}#PROJECT_GCS_CONFIG_FILENAME=${_PROJECT_GCS_CONFIG_FILENAME}#GCS_AUTH_USER_OVERRIDE=${_GCS_AUTH_USER_OVERRIDE}#IAP_ADMIN_EMAILS=${_IAP_ADMIN_EMAILS}'
+      # Mount secrets as environment variables
+      - '--set-secrets=SECRET_KEY=django-secret-key:latest,DB_USER=django-db-user:latest,DB_PASSWORD=django-db-password:latest,GOOGLE_MAPS_API_KEY=google-maps-api-key:latest'
+    # This deploy step depends on the successful migration.
+    waitFor: ['migrate']
+
+# Define the image that will be available after the build is complete.
+images:
+  - '${_GCP_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/${_IMAGE_NAME}:latest'
+
+# Define substitution variables that will be passed from the `gcloud builds submit` command.
+# Providing default empty values is a good practice.
+substitutions:
+  _GCP_REGION: ''
+  _SERVICE_NAME: ''
+  _IMAGE_NAME: ''
+  _DB_HOST: ''
+  _ALLOWED_HOSTS: ''
+  _VPC_CONNECTOR: ''
+  _VPC_EGRESS: ''
+  _DB_NAME: ''
+  _BIGQUERY_DATASET_ID: ''
+  _PREFERRED_GEMINI_MODEL: ''
+  _PROJECT_MEDIA_GCS_BUCKET: ''
+  _PROJECT_MEDIA_GCS_ROOT_FOLDER: ''
+  _PROJECT_GCS_CONFIG_FOLDER: ''
+  _PROJECT_GCS_CONFIG_FILENAME: ''
+  _GCS_AUTH_USER_OVERRIDE: ''
+  _IAP_ADMIN_EMAILS: ''
+
+# Grant the Cloud Build service account access to the secrets needed for the 'collectstatic' step.
+availableSecrets:
+  secretManager:
+  - versionName: projects/${PROJECT_ID}/secrets/django-secret-key/versions/latest
+    env: 'SECRET_KEY'
+  - versionName: projects/${PROJECT_ID}/secrets/django-db-user/versions/latest
+    env: 'DB_USER'
+  - versionName: projects/${PROJECT_ID}/secrets/django-db-password/versions/latest
+    env: 'DB_PASSWORD'

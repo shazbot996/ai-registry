@@ -1,0 +1,785 @@
+{
+  "ai_model_providers": [
+    {
+      "name": "OpenAI",
+      "website": "https://openai.com"
+    },
+    {
+      "name": "Anthropic",
+      "website": "https://anthropic.com"
+    },
+    {
+      "name": "Google",
+      "website": "https://ai.google"
+    },
+    {
+      "name": "Microsoft",
+      "website": "https://azure.microsoft.com/en-us/solutions/ai"
+    },
+    {
+      "name": "Meta",
+      "website": "https://ai.meta.com"
+    },
+    {
+      "name": "Proprietary/Unknown",
+      "website": ""
+    }
+  ],
+  "ai_models": [
+    {
+      "name": "GPT-4",
+      "provider": "OpenAI",
+      "version": "Turbo",
+      "is_proprietary": false,
+      "notes": "OpenAI's flagship model, powers many enterprise AI features"
+    },
+    {
+      "name": "GPT-4o",
+      "provider": "OpenAI",
+      "version": "",
+      "is_proprietary": false,
+      "notes": "Multimodal model with vision and audio capabilities"
+    },
+    {
+      "name": "Claude 3.5 Sonnet",
+      "provider": "Anthropic",
+      "version": "",
+      "is_proprietary": false,
+      "notes": "Anthropic's balanced model for enterprise use"
+    },
+    {
+      "name": "Gemini Pro",
+      "provider": "Google",
+      "version": "1.5",
+      "is_proprietary": false,
+      "notes": "Google's enterprise AI model"
+    },
+    {
+      "name": "Proprietary ML",
+      "provider": "Proprietary/Unknown",
+      "version": "",
+      "is_proprietary": true,
+      "notes": "Vendor-specific proprietary machine learning models"
+    }
+  ],
+  "vendors": [
+    {
+      "name": "Hyland",
+      "website": "https://www.hyland.com",
+      "description": "Enterprise content management and process automation solutions"
+    },
+    {
+      "name": "OneTrust",
+      "website": "https://www.onetrust.com",
+      "description": "Privacy, security, and data governance platform"
+    },
+    {
+      "name": "Oracle",
+      "website": "https://www.oracle.com",
+      "description": "Enterprise software and cloud computing company"
+    },
+    {
+      "name": "iCIMS",
+      "website": "https://www.icims.com",
+      "description": "Talent acquisition and applicant tracking software"
+    },
+    {
+      "name": "Schoox",
+      "website": "https://www.schoox.com",
+      "description": "Learning management and talent development platform"
+    },
+    {
+      "name": "Microsoft",
+      "website": "https://www.microsoft.com",
+      "description": "Global technology company providing software, cloud services, and AI solutions"
+    },
+    {
+      "name": "Sprinklr",
+      "website": "https://www.sprinklr.com",
+      "description": "Unified customer experience management platform"
+    },
+    {
+      "name": "ServiceNow",
+      "website": "https://www.servicenow.com",
+      "description": "Digital workflow and IT service management platform"
+    },
+    {
+      "name": "Atlassian",
+      "website": "https://www.atlassian.com",
+      "description": "Collaboration and project management software (Jira, Confluence)"
+    },
+    {
+      "name": "FranConnect",
+      "website": "https://www.franconnect.com",
+      "description": "Franchise management software platform"
+    },
+    {
+      "name": "Internal/Custom",
+      "website": "",
+      "description": "Internally developed or custom solutions"
+    },
+    {
+      "name": "Stibo Systems",
+      "website": "https://www.stibosystems.com",
+      "description": "Master data management solutions"
+    },
+    {
+      "name": "Hightouch",
+      "website": "https://hightouch.com",
+      "description": "Reverse ETL and data activation platform"
+    },
+    {
+      "name": "Braze",
+      "website": "https://www.braze.com",
+      "description": "Customer engagement and marketing automation platform"
+    },
+    {
+      "name": "Punchh",
+      "website": "https://punchh.com",
+      "description": "Loyalty and customer engagement for restaurants and retail"
+    },
+    {
+      "name": "Worldpay",
+      "website": "https://www.worldpay.com",
+      "description": "Global payments processing company"
+    }
+  ],
+  "business_units": [
+    {
+      "name": "Legal",
+      "code": "LEGAL",
+      "parent": null,
+      "description": "Legal department handling contracts, compliance, and corporate governance",
+      "contact_email": "legal@company.com"
+    },
+    {
+      "name": "Human Resources",
+      "code": "HR",
+      "parent": null,
+      "description": "Human resources and talent management",
+      "contact_email": "hr@company.com"
+    },
+    {
+      "name": "Finance",
+      "code": "FIN",
+      "parent": null,
+      "description": "Financial operations, accounting, and treasury",
+      "contact_email": "finance@company.com"
+    },
+    {
+      "name": "Communications",
+      "code": "COMMS",
+      "parent": null,
+      "description": "Internal and external communications, IT operations",
+      "contact_email": "comms@company.com"
+    },
+    {
+      "name": "Real Estate Development",
+      "code": "REDC",
+      "parent": null,
+      "description": "Real estate development and construction",
+      "contact_email": "redc@company.com"
+    },
+    {
+      "name": "Franchise Operations",
+      "code": "FZ",
+      "parent": null,
+      "description": "Franchise zone operations and support",
+      "contact_email": "franchise@company.com"
+    },
+    {
+      "name": "Marketing",
+      "code": "MARK",
+      "parent": null,
+      "description": "Marketing, brand management, and customer engagement",
+      "contact_email": "marketing@company.com"
+    }
+  ],
+  "applications": [
+    {
+      "name": "eDocs",
+      "vendor": "Hyland",
+      "description": "Document management system for legal documents and contracts",
+      "website": "https://www.hyland.com/en/products",
+      "license_type": "enterprise",
+      "data_role": "none"
+    },
+    {
+      "name": "OnBase",
+      "vendor": "Hyland",
+      "description": "Enterprise content management and business process automation platform",
+      "website": "https://www.hyland.com/en/products/onbase",
+      "license_type": "enterprise",
+      "data_role": "none"
+    },
+    {
+      "name": "OneTrust",
+      "vendor": "OneTrust",
+      "description": "Privacy, security, and data governance platform for compliance management",
+      "website": "https://www.onetrust.com",
+      "license_type": "enterprise",
+      "data_role": "none"
+    },
+    {
+      "name": "Oracle HCM Cloud",
+      "vendor": "Oracle",
+      "description": "Human Capital Management suite for HR operations, payroll, and talent management",
+      "website": "https://www.oracle.com/human-capital-management/",
+      "license_type": "enterprise",
+      "data_role": "ag"
+    },
+    {
+      "name": "iCIMS",
+      "vendor": "iCIMS",
+      "description": "Talent acquisition platform for recruiting, onboarding, and applicant tracking",
+      "website": "https://www.icims.com",
+      "license_type": "per_seat",
+      "data_role": "sor"
+    },
+    {
+      "name": "Schoox",
+      "vendor": "Schoox",
+      "description": "Learning management system for employee training and development",
+      "website": "https://www.schoox.com",
+      "license_type": "per_seat",
+      "data_role": "sor"
+    },
+    {
+      "name": "Oracle ERP Cloud",
+      "vendor": "Oracle",
+      "description": "Enterprise Resource Planning for financials, procurement, and project management",
+      "website": "https://www.oracle.com/erp/",
+      "license_type": "enterprise",
+      "data_role": "sor_ads"
+    },
+    {
+      "name": "Microsoft 365",
+      "vendor": "Microsoft",
+      "description": "Productivity and collaboration suite including Office apps, Teams, and SharePoint",
+      "website": "https://www.microsoft.com/microsoft-365",
+      "license_type": "per_seat",
+      "data_role": "ag"
+    },
+    {
+      "name": "Sprinklr",
+      "vendor": "Sprinklr",
+      "description": "Unified customer experience platform for social media, marketing, and customer care",
+      "website": "https://www.sprinklr.com",
+      "license_type": "enterprise",
+      "data_role": "none"
+    },
+    {
+      "name": "ServiceNow",
+      "vendor": "ServiceNow",
+      "description": "IT service management and digital workflow platform",
+      "website": "https://www.servicenow.com",
+      "license_type": "enterprise",
+      "data_role": "ag"
+    },
+    {
+      "name": "Atlassian Suite",
+      "vendor": "Atlassian",
+      "description": "Jira for project tracking and Confluence for documentation and collaboration",
+      "website": "https://www.atlassian.com",
+      "license_type": "per_seat",
+      "data_role": "ag"
+    },
+    {
+      "name": "Dynamics 365",
+      "vendor": "Microsoft",
+      "description": "Microsoft CRM and ERP platform for sales, service, and operations",
+      "website": "https://dynamics.microsoft.com",
+      "license_type": "per_seat",
+      "data_role": "none"
+    },
+    {
+      "name": "PTA",
+      "vendor": "Internal/Custom",
+      "description": "Project Tracking and Administration system for real estate development",
+      "website": "",
+      "license_type": "other",
+      "data_role": "none"
+    },
+    {
+      "name": "FranConnect",
+      "vendor": "FranConnect",
+      "description": "Franchise management platform for operations, compliance, and communication",
+      "website": "https://www.franconnect.com",
+      "license_type": "enterprise",
+      "data_role": "none"
+    },
+    {
+      "name": "POS System",
+      "vendor": "Internal/Custom",
+      "description": "Point of Sale system for restaurant transactions",
+      "website": "",
+      "license_type": "other",
+      "data_role": "sor"
+    },
+    {
+      "name": "SDR (Sales Data Ready)",
+      "vendor": "Internal/Custom",
+      "description": "Sales data reporting and flash report system",
+      "website": "",
+      "license_type": "other",
+      "data_role": "sor_ads"
+    },
+    {
+      "name": "BOH (Back of House)",
+      "vendor": "Internal/Custom",
+      "description": "Back of house operations management system",
+      "website": "",
+      "license_type": "other",
+      "data_role": "none"
+    },
+    {
+      "name": "WebLogic",
+      "vendor": "Oracle",
+      "description": "Java EE application server and middleware platform",
+      "website": "https://www.oracle.com/middleware/weblogic/",
+      "license_type": "enterprise",
+      "data_role": "none"
+    },
+    {
+      "name": "Stibo STEP",
+      "vendor": "Stibo Systems",
+      "description": "Master Data Management platform for product and customer data",
+      "website": "https://www.stibosystems.com",
+      "license_type": "enterprise",
+      "data_role": "ads"
+    },
+    {
+      "name": "Hightouch",
+      "vendor": "Hightouch",
+      "description": "Reverse ETL platform for syncing data warehouse to business tools",
+      "website": "https://hightouch.com",
+      "license_type": "usage_based",
+      "data_role": "none"
+    },
+    {
+      "name": "Braze",
+      "vendor": "Braze",
+      "description": "Customer engagement platform for personalized messaging across channels",
+      "website": "https://www.braze.com",
+      "license_type": "usage_based",
+      "data_role": "ag"
+    },
+    {
+      "name": "Punchh",
+      "vendor": "Punchh",
+      "description": "Loyalty and customer engagement platform for restaurants",
+      "website": "https://punchh.com",
+      "license_type": "enterprise",
+      "data_role": "ag"
+    },
+    {
+      "name": "Worldpay",
+      "vendor": "Worldpay",
+      "description": "Payment processing and merchant services",
+      "website": "https://www.worldpay.com",
+      "license_type": "usage_based",
+      "data_role": "none"
+    },
+    {
+      "name": "Customer 360",
+      "vendor": "Internal/Custom",
+      "description": "Unified customer data platform providing 360-degree customer view",
+      "website": "",
+      "license_type": "other",
+      "data_role": "ads"
+    }
+  ],
+  "license_tiers": [
+    {"application": "eDocs", "name": "Standard", "description": "Base features for eDocs"},
+    {"application": "eDocs", "name": "Pro", "description": "Advanced features for eDocs"},
+    {"application": "eDocs", "name": "Enterprise", "description": "All features for eDocs"},
+    {"application": "OnBase", "name": "Standard", "description": "Base features for OnBase"},
+    {"application": "OnBase", "name": "Pro", "description": "Advanced features for OnBase"},
+    {"application": "OnBase", "name": "Enterprise", "description": "All features for OnBase"},
+    {"application": "OneTrust", "name": "Standard", "description": "Base features for OneTrust"},
+    {"application": "OneTrust", "name": "Pro", "description": "Advanced features for OneTrust"},
+    {"application": "OneTrust", "name": "Enterprise", "description": "All features for OneTrust"},
+    {"application": "Oracle HCM Cloud", "name": "Standard", "description": "Base features for Oracle HCM Cloud"},
+    {"application": "Oracle HCM Cloud", "name": "Pro", "description": "Advanced features for Oracle HCM Cloud"},
+    {"application": "Oracle HCM Cloud", "name": "Enterprise", "description": "All features for Oracle HCM Cloud"},
+    {"application": "iCIMS", "name": "Standard", "description": "Base features for iCIMS"},
+    {"application": "iCIMS", "name": "Pro", "description": "Advanced features for iCIMS"},
+    {"application": "iCIMS", "name": "Enterprise", "description": "All features for iCIMS"},
+    {"application": "Schoox", "name": "Standard", "description": "Base features for Schoox"},
+    {"application": "Schoox", "name": "Pro", "description": "Advanced features for Schoox"},
+    {"application": "Schoox", "name": "Enterprise", "description": "All features for Schoox"},
+    {"application": "Oracle ERP Cloud", "name": "Standard", "description": "Base features for Oracle ERP Cloud"},
+    {"application": "Oracle ERP Cloud", "name": "Pro", "description": "Advanced features for Oracle ERP Cloud"},
+    {"application": "Oracle ERP Cloud", "name": "Enterprise", "description": "All features for Oracle ERP Cloud"},
+    {"application": "Microsoft 365", "name": "Standard", "description": "Base features for Microsoft 365"},
+    {"application": "Microsoft 365", "name": "Pro", "description": "Advanced features for Microsoft 365"},
+    {"application": "Microsoft 365", "name": "Enterprise", "description": "All features for Microsoft 365"},
+    {"application": "Sprinklr", "name": "Standard", "description": "Base features for Sprinklr"},
+    {"application": "Sprinklr", "name": "Pro", "description": "Advanced features for Sprinklr"},
+    {"application": "Sprinklr", "name": "Enterprise", "description": "All features for Sprinklr"},
+    {"application": "ServiceNow", "name": "Standard", "description": "Base features for ServiceNow"},
+    {"application": "ServiceNow", "name": "Pro", "description": "Advanced features for ServiceNow"},
+    {"application": "ServiceNow", "name": "Enterprise", "description": "All features for ServiceNow"},
+    {"application": "Atlassian Suite", "name": "Standard", "description": "Base features for Atlassian Suite"},
+    {"application": "Atlassian Suite", "name": "Pro", "description": "Advanced features for Atlassian Suite"},
+    {"application": "Atlassian Suite", "name": "Enterprise", "description": "All features for Atlassian Suite"},
+    {"application": "Dynamics 365", "name": "Standard", "description": "Base features for Dynamics 365"},
+    {"application": "Dynamics 365", "name": "Pro", "description": "Advanced features for Dynamics 365"},
+    {"application": "Dynamics 365", "name": "Enterprise", "description": "All features for Dynamics 365"},
+    {"application": "PTA", "name": "Standard", "description": "Base features for PTA"},
+    {"application": "PTA", "name": "Pro", "description": "Advanced features for PTA"},
+    {"application": "PTA", "name": "Enterprise", "description": "All features for PTA"},
+    {"application": "FranConnect", "name": "Standard", "description": "Base features for FranConnect"},
+    {"application": "FranConnect", "name": "Pro", "description": "Advanced features for FranConnect"},
+    {"application": "FranConnect", "name": "Enterprise", "description": "All features for FranConnect"},
+    {"application": "POS System", "name": "Standard", "description": "Base features for POS System"},
+    {"application": "POS System", "name": "Pro", "description": "Advanced features for POS System"},
+    {"application": "POS System", "name": "Enterprise", "description": "All features for POS System"},
+    {"application": "SDR (Sales Data Ready)", "name": "Standard", "description": "Base features for SDR (Sales Data Ready)"},
+    {"application": "SDR (Sales Data Ready)", "name": "Pro", "description": "Advanced features for SDR (Sales Data Ready)"},
+    {"application": "SDR (Sales Data Ready)", "name": "Enterprise", "description": "All features for SDR (Sales Data Ready)"},
+    {"application": "BOH (Back of House)", "name": "Standard", "description": "Base features for BOH (Back of House)"},
+    {"application": "BOH (Back of House)", "name": "Pro", "description": "Advanced features for BOH (Back of House)"},
+    {"application": "BOH (Back of House)", "name": "Enterprise", "description": "All features for BOH (Back of House)"},
+    {"application": "WebLogic", "name": "Standard", "description": "Base features for WebLogic"},
+    {"application": "WebLogic", "name": "Pro", "description": "Advanced features for WebLogic"},
+    {"application": "WebLogic", "name": "Enterprise", "description": "All features for WebLogic"},
+    {"application": "Stibo STEP", "name": "Standard", "description": "Base features for Stibo STEP"},
+    {"application": "Stibo STEP", "name": "Pro", "description": "Advanced features for Stibo STEP"},
+    {"application": "Stibo STEP", "name": "Enterprise", "description": "All features for Stibo STEP"},
+    {"application": "Hightouch", "name": "Standard", "description": "Base features for Hightouch"},
+    {"application": "Hightouch", "name": "Pro", "description": "Advanced features for Hightouch"},
+    {"application": "Hightouch", "name": "Enterprise", "description": "All features for Hightouch"},
+    {"application": "Braze", "name": "Standard", "description": "Base features for Braze"},
+    {"application": "Braze", "name": "Pro", "description": "Advanced features for Braze"},
+    {"application": "Braze", "name": "Enterprise", "description": "All features for Braze"},
+    {"application": "Punchh", "name": "Standard", "description": "Base features for Punchh"},
+    {"application": "Punchh", "name": "Pro", "description": "Advanced features for Punchh"},
+    {"application": "Punchh", "name": "Enterprise", "description": "All features for Punchh"},
+    {"application": "Worldpay", "name": "Standard", "description": "Base features for Worldpay"},
+    {"application": "Worldpay", "name": "Pro", "description": "Advanced features for Worldpay"},
+    {"application": "Worldpay", "name": "Enterprise", "description": "All features for Worldpay"},
+    {"application": "Customer 360", "name": "Standard", "description": "Base features for Customer 360"},
+    {"application": "Customer 360", "name": "Pro", "description": "Advanced features for Customer 360"},
+    {"application": "Customer 360", "name": "Enterprise", "description": "All features for Customer 360"}
+  ],
+  "licenses": [
+    {"application": "OneTrust", "tier": "Pro", "contract_id": "CTR-ONET-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 75000.00, "business_units": ["LEGAL"]},
+    {"application": "Oracle HCM Cloud", "tier": "Pro", "contract_id": "CTR-ORAC-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 150000.00, "business_units": ["HR"]},
+    {"application": "iCIMS", "tier": "Pro", "contract_id": "CTR-ICIM-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": 50, "annual_cost": 45000.00, "business_units": ["HR"]},
+    {"application": "Schoox", "tier": "Pro", "contract_id": "CTR-SCHO-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": 500, "annual_cost": 30000.00, "business_units": ["HR"]},
+    {"application": "Oracle ERP Cloud", "tier": "Pro", "contract_id": "CTR-ORAC-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 250000.00, "business_units": ["FIN"]},
+    {"application": "Microsoft 365", "tier": "Enterprise", "contract_id": "CTR-MICR-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": 5000, "annual_cost": 330000.00, "business_units": ["COMMS"]},
+    {"application": "Sprinklr", "tier": "Pro", "contract_id": "CTR-SPRI-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 120000.00, "business_units": ["COMMS"]},
+    {"application": "ServiceNow", "tier": "Enterprise", "contract_id": "CTR-SERV-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 400000.00, "business_units": ["COMMS"]},
+    {"application": "Atlassian Suite", "tier": "Pro", "contract_id": "CTR-ATLA-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": 1000, "annual_cost": 60000.00, "business_units": ["COMMS"]},
+    {"application": "Dynamics 365", "tier": "Pro", "contract_id": "CTR-MICR-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": 200, "annual_cost": 180000.00, "business_units": ["REDC"]},
+    {"application": "FranConnect", "tier": "Pro", "contract_id": "CTR-FRAN-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 90000.00, "business_units": ["REDC"]},
+    {"application": "SDR (Sales Data Ready)", "tier": "Pro", "contract_id": "CTR-INTE-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 0.00, "business_units": ["FZ"]},
+    {"application": "Stibo STEP", "tier": "Pro", "contract_id": "CTR-STIB-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 200000.00, "business_units": ["FZ"]},
+    {"application": "Braze", "tier": "Pro", "contract_id": "CTR-BRAZ-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 100000.00, "business_units": ["MARK"]},
+    {"application": "Punchh", "tier": "Pro", "contract_id": "CTR-PUNC-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 80000.00, "business_units": ["MARK"]},
+    {"application": "Customer 360", "tier": "Pro", "contract_id": "CTR-INTE-2024", "start_date": "2024-01-01", "expiration_date": "2024-12-31", "seat_count": null, "annual_cost": 0.00, "business_units": ["MARK"]}
+  ],
+  "ai_capabilities": [
+    {
+      "name": "Privacy Risk Assessment AI",
+      "application": "OneTrust",
+      "description": "AI-powered privacy impact assessments and risk scoring for data processing activities",
+      "modality": "text",
+      "function_type": "analysis",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Data processed in accordance with customer DPA, no training on customer data",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Compliance Automation",
+      "application": "OneTrust",
+      "description": "Automated compliance monitoring and regulatory change management",
+      "modality": "text",
+      "function_type": "classification",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Data processed in accordance with customer DPA",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Oracle AI Recruiting",
+      "application": "Oracle HCM Cloud",
+      "description": "AI-powered candidate matching, job recommendations, and recruiting insights",
+      "modality": "text",
+      "function_type": "classification",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Oracle Cloud data retention per customer agreement",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "Oracle Digital Assistant",
+      "application": "Oracle HCM Cloud",
+      "description": "Conversational AI for HR inquiries, policy questions, and self-service tasks",
+      "modality": "text",
+      "function_type": "chatbot",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Conversation logs retained per Oracle Cloud policies",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "iCIMS AI Talent Intelligence",
+      "application": "iCIMS",
+      "description": "AI-powered candidate scoring, job matching, and talent pool insights",
+      "modality": "text",
+      "function_type": "classification",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Candidate data retained per customer configuration",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Schoox AI Learning Recommendations",
+      "application": "Schoox",
+      "description": "Personalized learning path recommendations based on role and performance",
+      "modality": "text",
+      "function_type": "classification",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Learning data retained per customer agreement",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Oracle Fusion AI",
+      "application": "Oracle ERP Cloud",
+      "description": "AI-powered financial forecasting, anomaly detection, and intelligent automation",
+      "modality": "text",
+      "function_type": "analysis",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Financial data retained per Oracle Cloud customer agreement",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "Microsoft Copilot for M365",
+      "application": "Microsoft 365",
+      "description": "AI assistant integrated across Word, Excel, PowerPoint, Outlook, and Teams for content generation, summarization, and analysis",
+      "modality": "multimodal",
+      "function_type": "generation",
+      "underlying_model": "GPT-4",
+      "hosting": "saas",
+      "data_retention_policy": "Enterprise data protection, no training on customer data with commercial data protection",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "Teams Meeting Transcription",
+      "application": "Microsoft 365",
+      "description": "Real-time meeting transcription and speaker attribution",
+      "modality": "audio",
+      "function_type": "extraction",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Transcripts stored in Microsoft 365 compliance boundary",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Teams Intelligent Recap",
+      "application": "Microsoft 365",
+      "description": "AI-generated meeting summaries, action items, and follow-up suggestions",
+      "modality": "text",
+      "function_type": "summarization",
+      "underlying_model": "GPT-4",
+      "hosting": "saas",
+      "data_retention_policy": "Processed within Microsoft 365 tenant boundary",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "Sprinklr AI+",
+      "application": "Sprinklr",
+      "description": "AI-powered social listening, sentiment analysis, and content recommendations",
+      "modality": "text",
+      "function_type": "analysis",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Social data processed per Sprinklr DPA",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "Sprinklr Conversational AI",
+      "application": "Sprinklr",
+      "description": "AI chatbots for customer service across social and messaging channels",
+      "modality": "text",
+      "function_type": "chatbot",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Conversation data retained per customer configuration",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "Now Assist",
+      "application": "ServiceNow",
+      "description": "Generative AI assistant for IT service management, virtual agents, and workflow automation",
+      "modality": "text",
+      "function_type": "chatbot",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "ServiceNow instance data protection, optional customer-managed keys",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "ServiceNow Predictive Intelligence",
+      "application": "ServiceNow",
+      "description": "ML-powered ticket classification, assignment, and resolution recommendations",
+      "modality": "text",
+      "function_type": "classification",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Models trained on customer instance data only",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Atlassian Intelligence",
+      "application": "Atlassian Suite",
+      "description": "AI-powered work summaries, natural language to JQL, and content generation in Confluence",
+      "modality": "text",
+      "function_type": "generation",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Data processed within Atlassian Cloud trust boundary, OpenAI integration with data protection",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Dynamics 365 Copilot",
+      "application": "Dynamics 365",
+      "description": "AI assistant for CRM tasks including email drafting, meeting summaries, and sales insights",
+      "modality": "text",
+      "function_type": "generation",
+      "underlying_model": "GPT-4",
+      "hosting": "saas",
+      "data_retention_policy": "Enterprise data protection within Dynamics tenant",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "FranConnect AI Insights",
+      "application": "FranConnect",
+      "description": "AI-powered franchise performance analytics and benchmarking",
+      "modality": "text",
+      "function_type": "analysis",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Franchise data processed per FranConnect agreement",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "SDR Predictive Analytics",
+      "application": "SDR (Sales Data Ready)",
+      "description": "Predictive ML models for sales forecasting and flash reports",
+      "modality": "text",
+      "function_type": "analysis",
+      "underlying_model": "Proprietary ML",
+      "hosting": "on_prem",
+      "data_retention_policy": "Internal data governance policies apply",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Stibo AI Data Stewardship",
+      "application": "Stibo STEP",
+      "description": "AI-assisted data quality, matching, and master data governance",
+      "modality": "text",
+      "function_type": "classification",
+      "underlying_model": null,
+      "hosting": "hybrid",
+      "data_retention_policy": "MDM data retained per customer deployment model",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "Braze AI Content Generation",
+      "application": "Braze",
+      "description": "AI-powered subject line optimization, content suggestions, and send time optimization",
+      "modality": "text",
+      "function_type": "generation",
+      "underlying_model": "GPT-4",
+      "hosting": "saas",
+      "data_retention_policy": "Customer data not used for model training, processed in Braze infrastructure",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Braze Predictive Suite",
+      "application": "Braze",
+      "description": "Predictive churn, purchase likelihood, and audience targeting",
+      "modality": "text",
+      "function_type": "classification",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Models built on customer first-party data",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Pro", "Enterprise"]
+    },
+    {
+      "name": "Punchh AI Personalization",
+      "application": "Punchh",
+      "description": "AI-driven loyalty offer personalization and customer segmentation",
+      "modality": "text",
+      "function_type": "classification",
+      "underlying_model": null,
+      "hosting": "saas",
+      "data_retention_policy": "Customer loyalty data processed per Punchh agreement",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    },
+    {
+      "name": "Customer 360 AI Insights",
+      "application": "Customer 360",
+      "description": "AI-powered customer segmentation and behavioral analytics",
+      "modality": "text",
+      "function_type": "analysis",
+      "underlying_model": null,
+      "hosting": "on_prem",
+      "data_retention_policy": "Internal data governance policies apply",
+      "is_native": true,
+      "verification_status": "unverified",
+      "tiers": ["Standard", "Pro", "Enterprise"]
+    }
+  ]
+}

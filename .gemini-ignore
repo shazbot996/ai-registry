@@ -1,0 +1,22 @@
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Django collected static files (not the source)
+staticfiles/
+
+# Environment-specific files
+.env
+env.local
+
+# Node.js lock file (often too verbose)
+package-lock.json
+
+# Django database migrations (schema is in models.py)
+*/migrations/
+
+# Root Django management script
+manage.py

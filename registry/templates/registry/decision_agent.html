@@ -1,0 +1,547 @@
+{% extends "registry/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <style>
+        /* Custom styles for the chat interface */
+        :root {
+            /* Official Wendy's Brand Colors */
+            --wendys-red: #CF0A2C;        /* PMS 186 - Primary */
+            --wendys-red-dark: #A31F34;   /* PMS 201 - Dark red */
+            --wendys-blue: #00A0DF;       /* PMS 299 - Accent blue */
+            --wendys-brown: #443634;      /* PMS 439 - Text/dark */
+            --wendys-pink: #F5D3D6;       /* PMS 698 - Light background */
+            --primary-color: #443634;
+            --secondary-color: #6B6B6B;
+            --accent-color: #CF0A2C;
+            --user-msg-bg: #CF0A2C;
+            --agent-msg-bg: #FAF7F5;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        main.container {
+            /* Override default padding for full-height layout */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            height: calc(100vh - 120px); /* Adjust based on navbar/footer height */
+        }
+        .main-container {
+            height: 100%;
+            display: flex;
+            overflow: hidden;
+            gap: 1rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+        .sidebar h6 {
+            color: var(--wendys-red);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Chat Container */
+        .chat-container {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8f9fa;
+        }
+        .chat-header h5 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        /* Messages Area */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            line-height: 1.5;
+        }
+        .message-user {
+            align-self: flex-end;
+            background: var(--user-msg-bg);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        .message-agent {
+            align-self: flex-start;
+            background: var(--agent-msg-bg);
+            color: var(--primary-color);
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px;
+        }
+        .message-agent pre {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 0.75rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+        }
+        .message-agent code {
+            background: #edf2f7;
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .message-thinking {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            font-style: italic;
+            border-left: 3px solid var(--wendys-blue);
+            padding-left: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .message-debug {
+            font-size: 0.75rem;
+            margin-top: 1rem;
+        }
+        .message-debug a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        .message-debug pre {
+            background-color: #f1f1f1;
+            color: #333;
+            font-size: 0.8rem;
+        }
+        .message-error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #feb2b2;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 0.75rem 1rem;
+            background: var(--agent-msg-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+        .typing-indicator.show {
+            display: flex;
+            gap: 0.3rem;
+        }
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Input Area */
+        .chat-input {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            background: #f8f9fa;
+        }
+        .chat-input textarea {
+            resize: none;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem;
+            font-size: 0.95rem;
+        }
+        .chat-input textarea:focus {
+            border-color: var(--wendys-red);
+            box-shadow: 0 0 0 3px rgba(207, 10, 44, 0.15);
+            outline: none;
+        }
+        .send-btn {
+            background: var(--wendys-red);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .send-btn:hover {
+            background: var(--wendys-red-dark);
+        }
+        .send-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        /* Quick Actions */
+        .quick-action {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 0.5rem;
+            background: #FAF7F5;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quick-action:hover {
+            background: var(--wendys-pink);
+            border-color: var(--wendys-blue);
+            color: var(--wendys-red);
+        }
+        .quick-action i {
+            color: var(--wendys-red);
+        }
+
+        /* Model Info */
+        .model-info {
+            font-size: 0.75rem;
+            color: var(--secondary-color);
+            padding: 0.5rem;
+            background: #FAF7F5;
+            border-radius: 6px;
+            margin-top: auto;
+            border-left: 3px solid var(--wendys-blue);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .message {
+                max-width: 95%;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h6><i class="bi bi-lightning-charge"></i> Quick Actions</h6>
+
+            <button class="quick-action" onclick="sendQuickMessage('Give me an overview of our current AI landscape.')">
+                <i class="bi bi-bar-chart"></i> AI Landscape Overview
+            </button>
+            <button class="quick-action" onclick="sendQuickMessage('What are the highest risk AI capabilities we should review?')">
+                <i class="bi bi-exclamation-triangle"></i> High Risk Review
+            </button>
+            <button class="quick-action" onclick="sendQuickMessage('Which capabilities are unverified and need council review?')">
+                <i class="bi bi-shield-exclamation"></i> Unverified Capabilities
+            </button>
+            <button class="quick-action" onclick="sendQuickMessage('What capabilities require additional licensing?')">
+                <i class="bi bi-key"></i> License Requirements
+            </button>
+            <button class="quick-action" onclick="sendQuickMessage('Summarize our data governance posture across AI capabilities.')">
+                <i class="bi bi-database-check"></i> Data Governance Summary
+            </button>
+
+            <hr>
+
+            <h6><i class="bi bi-search"></i> Assess Capability</h6>
+            <select id="capabilitySelect" class="form-select form-select-sm mb-2">
+                <option value="">Select a capability...</option>
+                {% for cap in capabilities %}
+                <option value="{{ cap.id }}">{{ cap.application.name }}: {{ cap.name }}</option>
+                {% endfor %}
+            </select>
+            <button class="quick-action" onclick="assessCapability()">
+                <i class="bi bi-clipboard-check"></i> Get Assessment
+            </button>
+
+            <hr>
+
+            <h6><i class="bi bi-sliders"></i> Settings</h6>
+            <label class="form-label" style="font-size: 0.8rem;">Thinking Level (Gemini 3)</label>
+            <select id="thinkingLevel" class="form-select form-select-sm">
+                <option value="none">None</option>
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <div class="model-info mt-3">
+                <strong>Model:</strong> {{ model_name }}<br>
+                <strong>Project:</strong> {{ project_id }}
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <h5><i class="bi bi-robot me-2"></i>AI Governance Decision Agent</h5>
+                <small class="text-muted">Ask questions about your AI capabilities, get risk assessments, and governance recommendations.</small>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message message-agent">
+                    <strong>Welcome to the AI Decision Agent!</strong><br><br>
+                    I'm here to help you make informed governance decisions about AI capabilities in your organization.
+                    I have access to your current registry data including applications, AI capabilities, and business units.<br><br>
+                    You can ask me questions like:
+                    <ul>
+                        <li>What AI capabilities does [Application] have?</li>
+                        <li>Which capabilities pose the highest risk?</li>
+                        <li>Should we approve [capability] for [business unit]?</li>
+                        <li>What's our overall AI governance posture?</li>
+                    </ul>
+                    Or use the quick actions on the left to get started!
+                </div>
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <div class="d-flex gap-2">
+                    <textarea
+                        id="messageInput"
+                        class="form-control"
+                        rows="2"
+                        placeholder="Ask about AI capabilities, risk assessments, or governance decisions..."
+                        onkeydown="handleKeyDown(event)"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <i class="bi bi-send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}    <script>
+        // Conversation history for context
+        let conversationHistory = [];
+
+        // Get CSRF token from cookies
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function addMessage(content, isUser, isError = false, thinking = null) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const typingIndicator = document.getElementById('typingIndicator');
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'message-user' : 'message-agent'} ${isError ? 'message-error' : ''}`;
+
+            // Add thinking section if present
+            if (thinking) {
+                const thinkingDiv = document.createElement('div');
+                thinkingDiv.className = 'message-thinking';
+                thinkingDiv.innerHTML = `<strong>Thinking:</strong> ${escapeHtml(thinking)}`;
+                messageDiv.appendChild(thinkingDiv);
+            }
+
+            // Add the formatted content
+            const formattedContent = formatContent(content);
+            const contentDiv = document.createElement('div');
+            contentDiv.innerHTML = formattedContent;
+            messageDiv.appendChild(contentDiv);
+
+            // Add the debug/raw response view for agent messages
+            if (!isUser) {
+                const debugDiv = document.createElement('div');
+                debugDiv.className = 'message-debug';
+                debugDiv.innerHTML = `<a href="#" onclick="this.nextElementSibling.style.display='block'; this.style.display='none'; return false;">Show Raw Response</a><pre style="display:none;">${escapeHtml(content)}</pre>`;
+                messageDiv.appendChild(debugDiv);
+            }
+
+            // Insert before typing indicator
+            messagesDiv.insertBefore(messageDiv, typingIndicator);
+
+            // Scroll to bottom
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function formatContent(content) {
+            // A simplified and more reliable markdown formatter.
+            // It prioritizes not breaking over complex formatting.
+            let formatted = escapeHtml(content);
+
+            // 1. Handle bolding
+            formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // 2. Convert all newlines to <br> tags. This ensures everything is displayed.
+            formatted = formatted.replace(/\n/g, '<br>');
+
+            return formatted;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showTyping(show) {
+            const indicator = document.getElementById('typingIndicator');
+            indicator.classList.toggle('show', show);
+            if (show) {
+                const messagesDiv = document.getElementById('chatMessages');
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        }
+
+        function setInputEnabled(enabled) {
+            document.getElementById('messageInput').disabled = !enabled;
+            document.getElementById('sendBtn').disabled = !enabled;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            // Add user message to UI
+            addMessage(message, true);
+            input.value = '';
+
+            // Add to history
+            conversationHistory.push({ role: 'user', content: message });
+
+            // Show typing indicator and disable input
+            showTyping(true);
+            setInputEnabled(false);
+
+            try {
+                const thinkingLevel = document.getElementById('thinkingLevel').value;
+
+                const response = await fetch('{% url "registry:agent_chat" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        history: conversationHistory.slice(-10), // Keep last 10 messages for context
+                        thinking_level: thinkingLevel,
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (data.success !== false) {
+                    addMessage(data.response, false, false, data.thinking);
+                    conversationHistory.push({ role: 'model', content: data.response });
+                } else {
+                    addMessage(data.error || 'An error occurred', false, true);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                addMessage('Failed to connect to the agent. Please check your configuration.', false, true);
+            } finally {
+                showTyping(false);
+                setInputEnabled(true);
+                document.getElementById('messageInput').focus();
+            }
+        }
+
+        function sendQuickMessage(message) {
+            document.getElementById('messageInput').value = message;
+            sendMessage();
+        }
+
+        async function assessCapability() {
+            const select = document.getElementById('capabilitySelect');
+            const capabilityId = select.value;
+
+            if (!capabilityId) {
+                alert('Please select a capability to assess.');
+                return;
+            }
+
+            const capabilityName = select.options[select.selectedIndex].text;
+            addMessage(`Assess this capability: ${capabilityName}`, true);
+
+            showTyping(true);
+            setInputEnabled(false);
+
+            try {
+                const response = await fetch('{% url "registry:agent_assess" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify({
+                        capability_id: capabilityId,
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (data.success !== false) {
+                    addMessage(data.response, false, false, data.thinking);
+                } else {
+                    addMessage(data.error || 'Failed to assess capability', false, true);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                addMessage('Failed to connect to the agent.', false, true);
+            } finally {
+                showTyping(false);
+                setInputEnabled(true);
+            }
+        }
+
+        // Focus input on load
+        document.getElementById('messageInput').focus();
+    </script>
+{% endblock %}

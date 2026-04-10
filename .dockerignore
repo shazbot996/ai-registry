@@ -1,0 +1,41 @@
+# .dockerignore
+
+# This file prevents local development artifacts, secrets, and unnecessary
+# files from being copied into the Docker image, making it smaller and more secure.
+
+## Git repository files
+.git
+.gitignore
+
+## Docker specific files
+Dockerfile
+.dockerignore
+
+## Python virtual environment
+.venv/
+venv/
+env/
+
+## Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+## Local Django database (if used)
+db.sqlite3
+*.sqlite3
+
+## Local environment variables - CRITICAL to exclude
+.env*
+
+## IDE / Editor specific files
+.idea/
+.vscode/
+
+## Build and deployment scripts - not needed inside the container
+build.sh
+rebuild.sh
+cloudbuild.yaml
+
+## Documentation and notes
+README.md
+init_django_server_steps.txt

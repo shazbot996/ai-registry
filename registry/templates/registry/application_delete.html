@@ -1,0 +1,73 @@
+{% extends "registry/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <style>
+        /* Custom styles for the delete confirmation card */
+        :root {
+            /* Official Wendy's Brand Colors */
+            --wendys-red: #CF0A2C;        /* PMS 186 - Primary */
+            --wendys-red-dark: #A31F34;   /* PMS 201 - Dark red */
+            --wendys-blue: #00A0DF;       /* PMS 299 - Accent blue */
+            --wendys-brown: #443634;      /* PMS 439 - Text/dark */
+            --wendys-pink: #F5D3D6;       /* PMS 698 - Light background */
+            --primary-color: #443634;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        .delete-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 2rem;
+            max-width: 500px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+        .delete-icon {
+            font-size: 4rem;
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+        .btn-wendys {
+            background: var(--wendys-red);
+            border-color: var(--wendys-red);
+            color: white;
+        }
+        .btn-wendys:hover {
+            background: var(--wendys-red-dark);
+            border-color: var(--wendys-red-dark);
+            color: white;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+        <div class="delete-card">
+            <i class="bi bi-exclamation-triangle-fill delete-icon"></i>
+            <h2>Delete Application?</h2>
+            <p class="text-muted mb-4">
+                Are you sure you want to delete <strong>{{ application.name }}</strong>?
+                <br>This will also delete all associated AI capabilities and licenses.
+            </p>
+
+            <div class="alert alert-warning text-start">
+                <strong>This will delete:</strong>
+                <ul class="mb-0 mt-2">
+                    <li>{{ application.ai_capabilities.count }} AI Capabilit{{ application.ai_capabilities.count|pluralize:"y,ies" }}</li>
+                    <li>{{ application.licenses.count }} License{{ application.licenses.count|pluralize }}</li>
+                </ul>
+            </div>
+
+            <form method="post" class="mt-4">
+                {% csrf_token %}
+                <a href="{% url 'registry:application_edit' pk=application.pk %}" class="btn btn-outline-secondary me-2">
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-2"></i>Yes, Delete Application
+                </button>
+            </form>
+        </div>
+{% endblock %}

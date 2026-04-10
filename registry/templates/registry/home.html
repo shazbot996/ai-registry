@@ -1,0 +1,163 @@
+{% extends "registry/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <style>
+        .tier-owned { font-weight: bold; color: #198754; }
+        .tier-owned::after { content: " (Owned)"; font-size: 0.8em; font-weight: normal; color: #6c757d; }
+        .status-cell { text-align: center; font-size: 1.2rem; vertical-align: middle; }
+        .status-included_and_owned { color: #198754; }
+        .status-included_not_owned { color: #0dcaf0; }
+        .status-not_included { color: #dee2e6; }
+    </style>
+{% endblock %}
+
+{% block content %}
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>{{ title }}</h1>
+            <a href="{% url 'registry:application_new' %}" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Add Solution
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 15%;">Vendor</th>
+                                <th style="width: 15%;">Application</th>
+                                <th style="width: 20%;">AI Capability</th>
+                                <th style="width: 10%;">Function</th>
+                                <th style="width: 15%;">Underlying Model</th>
+                                <th>Availability & Licensing</th>
+                                <th style="width: 5%;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for vendor in page_obj %}
+                                {% for app in vendor.applications.all %}
+                                    {% if app.ai_capabilities.all %}
+                                        {% for cap in app.ai_capabilities.all %}
+                                            <tr>
+                                                {% if forloop.parentloop.first and forloop.first %}
+                                                <td rowspan="{{ vendor.row_count }}">
+                                                    <strong>{{ vendor.name }}</strong>
+                                                </td>
+                                                {% endif %}
+
+                                                {% if forloop.first %}
+                                                <td rowspan="{{ app.row_count }}">
+                                                    {{ app.name }}
+                                                </td>
+                                                {% endif %}
+
+                                                <td><strong>{{ cap.name }}</strong></td>
+                                                <td>{{ cap.get_function_type_display }}</td>
+                                                <td>
+                                                    {% if cap.underlying_model %}
+                                                        {{ cap.underlying_model.name }}
+                                                        <small class="text-muted">({{ cap.underlying_model.provider.name }})</small>
+                                                    {% else %}
+                                                        <span class="text-muted">Unknown</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td><small>{{ cap.availability_and_licensing }}</small></td>
+
+                                                {% if forloop.first %}
+                                                <td rowspan="{{ app.row_count }}" class="text-center align-middle">
+                                                    <a href="{% url 'registry:application_edit' pk=app.pk %}" class="btn btn-sm btn-outline-secondary" title="Edit {{ app.name }}">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </a>
+                                                </td>
+                                                {% endif %}
+                                            </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        {# Render a row for apps with no capabilities #}
+                                        <tr>
+                                            {% if forloop.first %}
+                                            <td rowspan="{{ vendor.row_count }}">
+                                                <strong>{{ vendor.name }}</strong>
+                                            </td>
+                                            {% endif %}
+                                            <td rowspan="{{ app.row_count }}">
+                                                {{ app.name }}
+                                            </td>
+                                            <td colspan="4" class="text-center text-muted">
+                                                No AI capabilities registered for this application.
+                                            </td>
+                                            <td rowspan="{{ app.row_count }}" class="text-center align-middle">
+                                                <a href="{% url 'registry:application_edit' pk=app.pk %}" class="btn btn-sm btn-outline-secondary" title="Edit {{ app.name }}">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endif %}
+                                {% empty %}
+                                    {# This should not be reached if a vendor has no apps, but is here for safety #}
+                                    <tr>
+                                        <td><strong>{{ vendor.name }}</strong></td>
+                                        <td colspan="6" class="text-center text-muted">No applications registered for this vendor.</td>
+                                    </tr>
+                                {% endfor %}
+                            {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-5">
+                                        <h3>No applications found.</h3>
+                                        <p>Get started by <a href="{% url 'registry:application_new' %}">adding an application</a>.</p>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1">&laquo; First</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="True">&laquo; First</a>
+                    </li>
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="True">Previous</a>
+                    </li>
+                {% endif %}
+
+                <li class="page-item active" aria-current="page">
+                    <span class="page-link">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+                </li>
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="True">Next</a>
+                    </li>
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="True">Last &raquo;</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+{% endblock %}
